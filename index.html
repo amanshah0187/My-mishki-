@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Mishki ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#d8b77a;
+--pink:#edabc7;
+--cream:#f9e9e9;
+--dark:#100910;
+}
+body{
+background:#100910;
+color:var(--cream);
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+min-height:100vh;
+}
+#particles{
+position:fixed;inset:0;pointer-events:none;z-index:0;
+}
+.container{
+position:relative;z-index:2;
+width:100%;max-width:500px;
+margin:auto;padding:30px 23px 60px;
+text-align:center;
+}
+.screen{display:none;animation:fade .9s ease}
+.screen.active{display:block}
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+.eyebrow{
+font-family:'Cinzel',serif;
+font-size:10px;letter-spacing:5px;
+color:var(--gold);margin-bottom:22px;
+}
+h1{
+font-family:'Playfair Display',serif;
+font-size:42px;font-weight:400;
+line-height:1.25;color:var(--cream);
+}
+h1 em{color:var(--pink)}
+.subtitle{
+font-size:12px;line-height:2.1;
+color:#cbb5c2;margin:20px auto;
+max-width:330px;font-weight:300;
+}
+.line{
+width:55px;height:1px;
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
+margin:25px auto;
+}
+.gold{color:var(--gold)}
+button{
+font-family:'Cinzel',serif;
+letter-spacing:2px;font-size:10px;
+padding:16px 25px;
+border:1px solid var(--gold);
+background:linear-gradient(135deg,#b68a51,#e7c995,#a77a46);
+color:#20140e;border-radius:3px;
+cursor:pointer;transition:.3s;
+margin-top:22px;
+box-shadow:0 8px 30px #d8b77a22;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 35px #d8b77a55}
+.hero{
+min-height:90vh;display:flex;
+flex-direction:column;justify-content:center;
+}
+.crown{font-size:36px;margin-bottom:22px}
+.giftbox{
+font-size:105px;margin:35px auto;
+cursor:pointer;
+filter:drop-shadow(0 0 25px #e7a5c566);
+animation:float 3s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-12px)}}
+.card{
+background:linear-gradient(145deg,#ffffff0c,#ffffff03);
+border:1px solid #d8b77a44;
+padding:28px 23px;margin:25px 0;
+border-radius:5px;
+box-shadow:0 15px 45px #0005;
+}
+.card p{
+font-family:'Playfair Display',serif;
+font-size:18px;line-height:1.9;
+color:#f1dce6;
+}
+.number{
+font-family:'Cinzel',serif;
+font-size:12px;letter-spacing:4px;
+color:var(--gold);margin-bottom:20px;
+}
+.icon{font-size:43px;margin-bottom:20px}
+.memory{
+display:flex;align-items:center;
+gap:15px;text-align:left;
+border-bottom:1px solid #d8b77a25;
+padding:17px 0;
+}
+.memory:last-child{border:0}
+.memory span{font-size:25px}
+.memory p{font-size:12px;line-height:1.8;color:#e8cbd9}
+.memory strong{display:block;color:var(--gold);font-size:13px;margin-bottom:4px}
+.reason{
+font-family:'Playfair Display',serif;
+font-size:24px;line-height:1.7;
+color:#f5dce8;
+min-height:125px;
+display:flex;align-items:center;justify-content:center;
+}
+.letter{
+font-family:'Playfair Display',serif;
+text-align:left;font-size:16px;
+line-height:2.1;color:#efd9e3;
+}
+.letter b{color:var(--pink);font-weight:400}
+.final-heart{
+font-size:75px;
+animation:heartbeat 1.5s infinite;
+}
+@keyframes heartbeat{
+50%{transform:scale(1.15)}
+}
+.footer{
+font-family:'Cinzel',serif;
+font-size:9px;letter-spacing:3px;
+color:#9b7e8e;margin-top:40px;
+}
+.progress{
+display:flex;justify-content:center;
+gap:8px;margin:28px 0;
+}
+.dot{
+height:4px;width:20px;
+background:#ffffff22;
+transition:.3s;
+}
+.dot.on{background:var(--gold)}
+.back{
+background:transparent;color:var(--gold);
+border-color:#d8b77a66;
+}
+#musicNote{
+font-size:10px;color:#bda5b5;
+margin-top:15px;
+}
+.sparkle{
+position:fixed;pointer-events:none;
+animation:spark 4s linear forwards;
+z-index:1;
+}
+@keyframes spark{
+0%{opacity:0;transform:translateY(0) scale(.5)}
+30%{opacity:1}
+100%{opacity:0;transform:translateY(-100vh) scale(1.5)}
+}
+</style>
+</head>
+
+<body>
+<canvas id="particles"></canvas>
+
+<div class="container">
+
+<!-- INTRO -->
+<section class="screen active" id="s0">
+<div class="hero">
+<div class="crown">♕</div>
+<div class="eyebrow">A PRIVATE LITTLE WORLD</div>
+<h1>Something <em>Beautiful</em><br>Awaits You</h1>
+<div class="line"></div>
+<p class="subtitle">
+Not everything precious comes wrapped in gold<br>
+Sometimes it comes from someone's heart
+</p>
+<div class="giftbox" onclick="go(1)">🎁</div>
+<p class="eyebrow">A SPECIAL SURPRISE FOR YOU</p>
+<button onclick="go(1)">UNWRAP YOUR SURPRISE ✧</button>
+<div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
+</div>
+</section>
+
+<!-- WELCOME -->
+<section class="screen" id="s1">
+<div class="eyebrow">CHAPTER I · THE BEGINNING</div>
+<div class="icon">🌹</div>
+<h1>Welcome to<br><em>Our Little Universe</em></h1>
+<div class="line"></div>
+<div class="card">
+<p>
+Hey Mishki,<br><br>
+I wanted to create something different for you
+something that you could open anytime and remember how special you are to me
+<br><br>
+This little world has been made with one intention
+to make you smile
+</p>
+</div>
+<button onclick="go(2)">CONTINUE YOUR JOURNEY →</button>
+<div class="footer">A WORLD CREATED BY AMAN</div>
+</section>
+
+<!-- REASONS -->
+<section class="screen" id="s2">
+<div class="eyebrow">CHAPTER II · LITTLE THINGS</div>
+<h1>Reasons Why<br><em>You're Special</em></h1>
+<div class="line"></div>
+<p class="subtitle">A few little things I never want you to forget</p>
+<div class="card">
+<div class="number" id="reasonNum">01 / 15</div>
+<div class="reason" id="reasonText">
+Your smile has a way of making everything feel better
+</div>
+</div>
+<button onclick="nextReason()">DISCOVER ANOTHER ♡</button>
+<br>
+<button class="back" onclick="go(3)">NEXT CHAPTER →</button>
+</section>
+
+<!-- MEMORIES -->
+<section class="screen" id="s3">
+<div class="eyebrow">CHAPTER III · OUR STORY</div>
+<h1>Little Moments<br><em>Big Feelings</em></h1>
+<div class="line"></div>
+<p class="subtitle">Some moments become memories that we carry forever</p>
+<div class="card">
+<div class="memory">
+<span>💌</span>
+<p><strong>Our First Conversation</strong>28 November 2025 · The beginning of something beautiful</p>
+</div>
+<div class="memory">
+<span>💗</span>
+<p><strong>Our Special Beginning</strong>26 January 2026 · A date close to my heart</p>
+</div>
+<div class="memory">
+<span>🌷</span>
+<p><strong>Every Little Moment</strong>Every laugh, every conversation and every little memory</p>
+</div>
+<div class="memory">
+<span>✨</span>
+<p><strong>Our Tomorrow</strong>More beautiful memories waiting to be made</p>
+</div>
+</div>
+<button onclick="go(4)">OPEN MY LETTER →</button>
+</section>
+
+<!-- LETTER -->
+<section class="screen" id="s4">
+<div class="eyebrow">CHAPTER IV · FROM MY HEART</div>
+<div class="icon">💌</div>
+<h1>A Letter<br><em>For You</em></h1>
+<div class="line"></div>
+<div class="card">
+<div class="letter">
+Dear Mishki,<br><br>
+I wish I could put all my feelings into words but sometimes words are just not enough
+<br><br>
+You are not just someone I talk to every day
+you are someone whose happiness genuinely matters to me
+<br><br>
+I love the little things about you
+your smile, your talks, your cute reactions and all those moments that make you uniquely you
+<br><br>
+I know we won't have perfect days all the time but I hope we always remember to understand each other, respect each other and keep choosing kindness
+<br><br>
+Never forget that you deserve happiness, love and all the beautiful things in this world
+<br><br>
+<b>With all my love,<br>Your Aman ♡</b>
+</div>
+</div>
+<button onclick="go(5)">ONE MORE SURPRISE →</button>
+</section>
+
+<!-- MYSTERY -->
+<section class="screen" id="s5">
+<div class="eyebrow">CHAPTER V · THE MYSTERY BOX</div>
+<h1>One Last<br><em>Little Secret</em></h1>
+<div class="line"></div>
+<p class="subtitle">There is one final gift waiting for you<br>Tap the heart to reveal it</p>
+<div class="giftbox" onclick="reveal()">💝</div>
+<div id="mysteryText" class="card hidden">
+<div class="icon">💖</div>
+<p>
+If I could gift you one thing<br><br>
+I would gift you the ability to see yourself through my eyes<br><br>
+So you could understand just how wonderful and special you are
+</p>
+</div>
+<button onclick="go(6)">SEE THE FINAL MESSAGE →</button>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="s6">
+<div class="hero">
+<div class="eyebrow">THE MOST SPECIAL PART</div>
+<div class="final-heart">❤️</div>
+<h1>My Favourite<br><em>Person</em></h1>
+<div class="line"></div>
+<div class="card">
+<p>
+Mishki, no expensive gift could ever explain what you mean to me
+<br><br>
+I hope this little surprise reminds you that you are appreciated, valued and cared for
+<br><br>
+Keep smiling and never stop being yourself
+<br><br>
+<strong style="color:#edabc7">You are one of my favourite parts of life ♡</strong>
+</p>
+</div>
+<h1 style="font-size:30px">I Love You 💗</h1>
+<p class="subtitle">Forever special · Forever precious</p>
+<div class="footer">DESIGNED WITH LOVE BY AMAN</div>
+<button onclick="go(0)">REPLAY OUR LITTLE WORLD ↻</button>
+</div>
+</section>
+
+<div class="progress" id="progress">
+<div class="dot on"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div>
+<div class="dot"></div>
+</div>
+
+</div>
+
+<script>
+let current=0;
+const total=7;
+
+const reasons=[
+"Your smile has a way of making everything feel better ♡",
+"Your little messages can make an ordinary day special",
+"I love how uniquely you see the world",
+"Your happiness matters more than you know",
+"You make even simple conversations memorable",
+"I love your cute and funny little reactions",
+"You deserve all the happiness in the world",
+"Your presence makes ordinary moments beautiful",
+"I appreciate the person you are",
+"Your dreams deserve to be celebrated",
+"You make me want to become a kinder person",
+"I love the memories we have created",
+"You are special without even trying",
+"I hope you always feel appreciated",
+"Simply because you are YOU ❤️"
+];
+
+let r=0;
+
+function go(n){
+current=n;
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById('s'+n).classList.add('active');
+
+document.querySelectorAll('.dot').forEach((d,i)=>{
+d.classList.toggle('on',i===n);
+});
+
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function nextReason(){
+r=(r+1)%reasons.length;
+document.getElementById('reasonText').innerText=reasons[r];
+document.getElementById('reasonNum').innerText=
+String(r+1).padStart(2,'0')+' / 15';
+}
+
+function reveal(){
+document.getElementById('mysteryText').classList.remove('hidden');
+document.querySelector('#s5 .giftbox').innerHTML='💗';
+confetti();
+}
+
+function confetti(){
+for(let i=0;i<35;i++){
+let e=document.createElement('div');
+e.className='sparkle';
+e.innerHTML=['✨','💗','♡','🌸'][Math.floor(Math.random()*4)];
+e.style.left=Math.random()*100+'vw';
+e.style.bottom='0';
+e.style.fontSize=(15+Math.random()*20)+'px';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),4000);
+}
+}
+
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let stars=[];
+
+function resize(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+stars=Array.from({length:65},()=>({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*1.5,
+a:Math.random()
+}));
+}
+resize();
+window.addEventListener('resize',resize);
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+stars.forEach(s=>{
+s.a+=0.012;
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fillStyle=`rgba(235,190,210,${(Math.sin(s.a)+1)/3})`;
+ctx.fill();
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+setInterval(()=>{
+if(Math.random()>.5){
+let e=document.createElement('div');
+e.className='sparkle';
+e.innerHTML='✧';
+e.style.left=Math.random()*100+'vw';
+e.style.bottom='-20px';
+e.style.color='#d8b77a';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),4000);
+}
+},900);
+</script>
+</body>
+</html>
